@@ -22,9 +22,9 @@
   "dependencies": {
     "@fakl/i18n": "workspace:*",
     "imapflow": "^2.12.2",
-    "mailparser": "^3.14.3"
+    "mailparser": "^3.15.5"
   },
   "devDependencies": {
-    "@types/mailparser": "^3.9.0"
+    "@types/mailparser": "^3.10.0"
   }
 }
