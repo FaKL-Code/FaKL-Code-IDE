@@ -119,7 +119,17 @@ fi
 target="${DEST}/src/stable/extensions/${PACK_ID#*.}"
 echo "    ${PACK_ID#*.} ${PACK_VERSION}"
 rm -rf "${target}" "${DOWNLOADS}/vsix"
-unzip -q "${VSIX}" -d "${DOWNLOADS}/vsix"
+# O runner windows-latest deixou de trazer o unzip no PATH do Git Bash (dez/2026):
+# no Windows, sem ele, extrai com o .NET, como o passo do gitleaks no ci.yml.
+if command -v unzip > /dev/null; then
+  unzip -q "${VSIX}" -d "${DOWNLOADS}/vsix"
+elif command -v powershell.exe > /dev/null && command -v cygpath > /dev/null; then
+  powershell.exe -NoProfile -NonInteractive -Command \
+    "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('$(cygpath -w "${VSIX}")', '$(cygpath -w "${DOWNLOADS}/vsix")')"
+else
+  echo "Falta o unzip para extrair o ${PACK_ID}." >&2
+  exit 1
+fi
 mkdir -p "${target}"
 cp -R "${DOWNLOADS}/vsix/extension/." "${target}/"
 rm -rf "${DOWNLOADS}/vsix"
