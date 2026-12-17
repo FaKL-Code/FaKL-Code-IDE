@@ -1,7 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 
 import { l10n } from '@fakl/i18n';
-import spawn from 'cross-spawn';
+import { spawn } from 'cross-spawn';
 
 import type { McpStdioServerRef } from './types.js';
 
@@ -52,11 +52,11 @@ export class McpStdioClient {
       windowsHide: true,
     });
     this.child = child;
-    child.stdout?.setEncoding('utf8');
-    child.stdout?.on('data', (chunk: string) => {
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => {
       this.receive(chunk);
     });
-    child.stdin?.on('error', () => undefined);
+    child.stdin.on('error', () => undefined);
     const fail = (error: Error): void => {
       this.closed = true;
       for (const pending of this.pending.values()) {
