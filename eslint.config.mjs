@@ -32,6 +32,10 @@ export default tseslint.config(
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      // Nova no strictTypeChecked do 8.75. A API do VS Code declara `Disposable` (e o
+      // DOM declara `File`) como classe, mas aceita qualquer objeto com a mesma forma:
+      // `{ dispose() }` e os retornos de `onDid*` são o uso idiomático, não um bug.
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
     },
   },
   {

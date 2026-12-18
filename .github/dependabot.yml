@@ -16,6 +16,10 @@ updates:
       # `/unstable`), que alimenta o teto diário de gasto e o placar dos agentes.
       - dependency-name: '@agentclientprotocol/sdk'
         update-types: ['version-update:semver-major']
+      # Os tipos da API de extensões acompanham o Code-OSS que a IDE embarca
+      # (upstream/stable.json), não o VS Code mais novo: sobem à mão junto com o upstream.
+      - dependency-name: '@types/vscode'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
     groups:
       dev-tooling:
         dependency-type: development

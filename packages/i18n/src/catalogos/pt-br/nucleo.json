@@ -21,7 +21,6 @@
   "agent {0} started ({1}) in {2}": "agente {0} iniciado ({1}) em {2}",
   "agent is not ready yet": "agente ainda não está pronto",
   "agent stopped": "agente parado",
-  "agent without stdio": "agente sem stdio",
   "Agents": "Agentes",
   "Allow": "Permitir",
   "architecture, migrations and large refactors": "arquitetura, migrações e refatorações grandes",

@@ -11,7 +11,7 @@ import {
   type AgentOptionInfo,
   type AgentState,
 } from '@fakl/protocol';
-import spawn from 'cross-spawn';
+import { spawn } from 'cross-spawn';
 
 import { agentEnv } from './env.js';
 import { prepareMcpServers } from './mcp-servers.js';
@@ -318,12 +318,11 @@ class AcpSession implements AgentHandle {
         resolve();
       });
     });
-    child.stderr?.setEncoding('utf8');
-    child.stderr?.on('data', (chunk: string) => {
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk: string) => {
       this.stderrTail = (this.stderrTail + chunk).slice(-STDERR_TAIL_BYTES);
     });
 
-    if (!child.stdin || !child.stdout) throw new Error(l10n.t('agent without stdio'));
     const stream = acp.ndJsonStream(quietWriter(child.stdin), quietReader(child.stdout));
     this.connection = acp
       .client({ name: CLIENT_INFO.name })
