@@ -294,10 +294,6 @@ importers:
       mailparser:
         specifier: ^3.15.2
         version: 3.15.5
-    devDependencies:
-      '@types/mailparser':
-        specifier: ^3.9.0
-        version: 3.9.0
 
   packages/protocol: {}
 
@@ -1550,9 +1546,6 @@ packages:
 
   '@types/linkify-it@5.0.0':
     resolution: {integrity: sha512-sVDA58zAw4eWAffKOaQH5/5j3XeayukzDk+ewSsnv3p4yJEZHCCzMDiZM8e0OUrRvmpGZ85jf4yDHkHsgBNr9Q==}
-
-  '@types/mailparser@3.9.0':
-    resolution: {integrity: sha512-YnhrRiRVDiEAphFvd72hKa1n8y2b9Q3rgSQiONZQyhQz67h5g4MZHNApET3XWXVEFdInWtHqDHKEwnyjxU3QVw==}
 
   '@types/markdown-it@14.2.0':
     resolution: {integrity: sha512-NoQ2yGlLWj4wpxMs+TYmRKk3thDrQ97agr7sFqfLsAlvoS8SNQuTrlObhFqG9iugdTtgOE9jpJ6FNM4ZGsa5xQ==}
@@ -4757,11 +4750,6 @@ snapshots:
   '@types/json-schema@7.0.15': {}
 
   '@types/linkify-it@5.0.0': {}
-
-  '@types/mailparser@3.9.0':
-    dependencies:
-      '@types/node': 22.20.5
-      iconv-lite: 0.6.3
 
   '@types/markdown-it@14.2.0':
     dependencies:
