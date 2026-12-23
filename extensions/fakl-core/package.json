@@ -2834,7 +2834,7 @@
     "@types/vscode": "~1.146.0",
     "esbuild": "^0.28.2",
     "markdown-it": "^14.3.4",
-    "mermaid": "^11.17.2",
+    "mermaid": "^13.0.0",
     "qrcode": "^1.5.4"
   }
 }
